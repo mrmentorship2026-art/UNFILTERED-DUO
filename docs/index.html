@@ -3,22 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07040f">
+<meta name="theme-color" content="#06030d">
 <title>The Unfiltered Duo</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>The Unfiltered Duo</h1><button id="refresh" type="button">Refresh</button></header>
-<p id="status" role="status"></p>
-<nav id="days" aria-label="Day"></nav>
-<main id="list"></main>
-<footer><a id="tg" href="#">Message us on Telegram</a></footer>
-<nav id="tabs">
-  <button type="button" data-tab="Schedule" class="on">Schedule</button>
+<canvas id="fog" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lenses"></defs></svg>
+<div id="app">
+  <header><div><h1 id="title">The Unfiltered Duo</h1><p id="status" role="status"></p></div>
+    <button id="refresh" class="glass pill" type="button">Refresh</button></header>
+  <main id="view"></main>
+</div>
+<nav id="tabs" class="glass">
+  <i id="drop"></i>
+  <button type="button" data-tab="Home">Home</button>
+  <button type="button" data-tab="Schedule">Schedule</button>
   <button type="button" data-tab="Slots">Slots</button>
   <button type="button" data-tab="Updates">Updates</button>
+  <button type="button" data-tab="Mentors">Mentors</button>
 </nav>
+<div id="scrim" hidden></div>
+<section id="sheet" class="glass" hidden role="dialog" aria-modal="true"></section>
+<div id="veil" aria-hidden="true"><p class="v1">The Unfiltered Duo</p><p class="v2">NEET mentorship</p></div>
 <script src="config.js"></script>
+<script src="glass.js"></script>
+<script src="fog.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

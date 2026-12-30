@@ -14,6 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
+    private WebView web;
     // Online copy first, so app changes reach mentees without reinstalling.
     private static final String ONLINE = "https://mrmentorship2026-art.github.io/UNFILTERED-DUO/";
     private static final String OFFLINE = "file:///android_asset/index.html";
@@ -21,7 +22,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        WebView web = new WebView(this);
+        web = new WebView(this);
         web.setBackgroundColor(Color.rgb(7, 4, 15));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -50,5 +51,13 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl(ONLINE);
+    }
+
+    // Back closes the open panel or returns Home; on Home it plays the closing animation first.
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("window.tudBack ? window.tudBack() : 'exit'", result -> {
+            if ("\"exit\"".equals(result)) web.postDelayed(this::finish, 1100);
+        });
     }
 }
