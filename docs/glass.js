@@ -49,15 +49,7 @@
     var m = lensMap(w, h, r);
     var f = node(defs, "filter", { id: id, x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" });
     node(f, "feImage", { href: m.url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: "none", result: "map" });
-    // Red, green and blue bend by slightly different amounts, as in real glass.
-    [["r", 1.1, "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"],
-     ["g", 1, "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0"],
-     ["b", .9, "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0"]].forEach(function (ch) {
-      node(f, "feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: m.scale * ch[1], xChannelSelector: "R", yChannelSelector: "G" });
-      node(f, "feColorMatrix", { type: "matrix", values: ch[2], result: ch[0] });
-    });
-    node(f, "feBlend", { in: "r", in2: "g", mode: "screen", result: "rg" });
-    node(f, "feBlend", { in: "rg", in2: "b", mode: "screen" });
+    node(f, "feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: m.scale, xChannelSelector: "R", yChannelSelector: "G" });
     made[id] = true;
     return id;
   }
@@ -70,7 +62,9 @@
       var w = el.offsetWidth, h = el.offsetHeight;
       if (!w || !h) return;
       var r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-      var v = "url(#" + filter(w, h, r) + ") blur(1px) saturate(1.7) brightness(1.12)";
+      // Clear glass: only the bend. A little blur where text passes underneath, so labels stay readable.
+      var soft = el.id === "tabs" ? " blur(2px)" : el.id === "sheet" ? " blur(9px)" : "";
+      var v = "url(#" + filter(w, h, r) + ")" + soft;
       el.style.backdropFilter = v;
     });
   };

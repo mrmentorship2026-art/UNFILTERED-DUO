@@ -218,9 +218,9 @@
   document.body.classList.add("intro");
   fogBurst(1);
   load();
-  liquid(document.getElementById("tabs")); liquid($("refresh"));
+  liquid(document.getElementById("tabs")); liquid($("refresh")); liquid($("sound"));
   setTimeout(function () {
     fogBurst(0); $("veil").classList.add("gone"); document.body.classList.remove("intro");
-    setTimeout(function () { render(false); liquid($("tabs")); liquid($("refresh")); }, 1200);
+    setTimeout(function () { render(false); liquid($("tabs")); liquid($("refresh")); liquid($("sound")); }, 1200);
   }, 2400);
 })();
